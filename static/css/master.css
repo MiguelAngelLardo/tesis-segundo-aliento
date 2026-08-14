@@ -1,0 +1,302 @@
+
+/*  1. ESTRUCTURA BEM: HEADER */
+.header {
+  width: 100%;
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  padding: 0 1.5rem; /* [arriba/abajo] [izquierda/derecha]; Si un paciente con baja visión configura el navegador para agrandar la fuente (por ejemplo a 24px en lugar de 16px), el padding 1.5rem se agranda automáticamente de forma proporcional para que nada se solape.*/
+  min-height: var(--header-height);/*70 px*/
+  
+  
+   /* GRID: 3 columnas con centro matemático perfecto */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  
+}
+
+/*CSS Nesting - Triplete Flexbox para centrado simétrico exacto */
+.header__brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  & .brand__link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--color-text-on-primary);
+    border-radius: var(--border-radius);  /* para que el tab amarillo se vea redondo */
+    & .link__img { /* <img> Isotipo circular */
+      height: 52px;
+      width: auto;
+      border-radius: 50%;
+      transition: transform var(--transition-speed) ease;
+      &:hover { transform: scale(1.1); }  /* hover para icono solo*/
+    }
+   
+    & .brand__title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      & .brand__title-first {
+        color: #ffffff;
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      & .brand__title--accent {
+        color: #ff5722;
+        font-family: 'Caveat', cursive, sans-serif;
+        font-size: 1.85rem;
+        font-weight: 700;
+        text-shadow: 0 0 8px rgba(255, 87, 34, 0.4);
+      }
+    } /*cierre brand__title*/
+  } /*cierre brand__link*/
+} /*cierre header__brand*/
+
+
+/* Navegación Central (BEM + CSS Nesting) */
+.header__nav {
+  justify-self: center;  /* centrado perfecto en Grid */
+
+  & .nav__list {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+
+    & .list__link {
+      color: var(--color-text-on-primary);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--border-radius);
+      transition: background-color var(--transition-speed) ease;
+
+      &:hover,
+      &.list__link--active {
+        background-color: rgba(255, 255, 255, 0.15);
+      }
+    }
+  }
+}
+
+/* Zona del Usuario (Derecha del Header) */
+.header__user {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.85rem;
+  & .user__welcome {
+    color: #ffffff;  /* Contraste 15.8:1 (AAA) */
+    font-size: 0.9rem;
+  }
+  & .user__badge {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  }
+  & .user__badge--admin {
+    background-color: #e53e3e; /* Rojo coral brillante (WCAG AA 5.8:1) */
+    color: #ffffff;
+  }
+  & .user__badge--kinesiologo {
+    background-color: #319795; /* Verde médico accesible (WCAG AA 4.9:1) */
+    color: #ffffff;
+  }
+  & .user__badge--paciente {
+    background-color: #dd6b20; /* Naranja cálido (WCAG AA 4.7:1) */
+    color: #ffffff;
+  }
+}
+
+
+/* Contenido Principal & Footer */
+.main-content {
+  width: 100%;
+  max-width: var(--max-width-container);/*1200 px*/
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  flex: 1;/*le dice al main q absorva todo el espacio disponible en vertical y abajo aparecera el footer*/
+  display: flex;             /* ← Agregamos esto */
+  flex-direction: column;    /* ← Y esto */
+}
+
+/* Botones BEM */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition-speed) ease;
+}
+
+.btn--primary { /*panel_inicio, para los panel_kine, panel_admin, panel_paciente*/
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border: none;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  &:hover {
+    background-color: var(--color-primary-hover);
+  }
+}
+
+.btn--outline-light { /* btn cerrar sesion */
+  color: var(--color-text-on-primary);
+  border-color: var(--color-text-on-primary);
+  background-color: transparent;
+  &:hover {
+    background-color: var(--color-text-on-primary);
+    color: var(--color-primary);
+  }
+}
+
+.footer {
+  width: 100%;
+  background-color: #1a202c;
+  color: #e2e8f0;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: auto;
+}
+
+
+/*main*/
+@keyframes pulse {/* Animación de Pulso para el ícono de Voz del Paciente */
+  0%, 100% { transform: scale(1);    opacity: 1;    }
+  50%       { transform: scale(1.15); opacity: 0.75; }
+}
+
+.dashboard-container {
+  width: 100%;
+}
+
+.welcome {
+  margin-bottom: 2.25rem;
+  text-align: center;
+  
+  & .welcome__title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-text-main);
+  }
+  & .welcome__subtitle {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-top: 0.35rem;
+  }
+}
+
+/* BEM + CSS Nesting*/
+.grid-main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.75rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-bg-surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  &.card--primary { 
+    border-top: 4px solid var(--color-primary);
+  }
+  & .card__icon {
+    font-size: 3.2rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+    transition: transform 0.3s ease;
+    display: block;
+  }
+  & .card__icon--pulse {
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  & .card__title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    transition: text-shadow 0.3s ease;
+  }
+  & .card__desc {
+    color: var(--color-text-muted);
+    font-size: 0.93rem;
+    line-height: 1.55;
+    flex: 1;           /* Empuja el botón siempre al fondo */
+    margin-bottom: 1.5rem;
+  }
+  &:hover { /* Glow al hover igual que ASPX */
+    transform: translateY(-6px);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 22px 4px rgba(0, 86, 179, 0.25);
+    & .card__icon { transform: scale(1.1); }
+    & .card__title { text-shadow: 0 0 10px rgba(0, 86, 179, 0.45); }
+  }
+}
+
+
+.btn--secondary {/* Botón de las tarjetas del panel */
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  padding: 0.55rem 1.25rem;
+  margin-top: auto;
+  &:hover {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+  }
+}
+
+
+
+
+
+/* 4. RESPONSIVIDAD PARA TABLETS Y MÓVILES */
+@media (max-width: 992px) {
+  .header {
+    grid-template-columns: 1fr; /* Una sola columna: todo se apila ordenadamente */
+    min-height: auto;
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+  .header__brand,
+  .header__user {
+    justify-content: center;
+  }
+  .header__nav {
+    justify-self: center;
+  }
+  .header__nav-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+ 
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - Segundo Aliento</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">   <!-- fundamentos -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">  <!-- específicidad -->
+  
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body class="login">
+  <!-- HEADER DEL LOGIN -->
+  <header class="login-header">
+    <div class="login-header__brand">
+      <img src="{{ url_for('static', filename='img/logo-icon.png') }}" alt="Logo Segundo Aliento" class="brand__img">
+      <div class="brand__texts">
+        <h1 class="texts__title">
+          <span class="texts__title--first">Segundo</span>
+          <span class="texts__title--accent">Aliento</span>
+        </h1>
+        <span class="texts__subtitle">Rehabilitación Kinesiológica</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LOGIN => TARJETA DE 2 COLUMNAS (GLASSMORPHISM) -->
+  <main class="login-main">
+    <div class="login-main__card">
+    
+      <!-- COLUMNA IZQUIERDA: BIENVENIDA E IDENTIDAD -->
+      <div class="card__info">
+        <img src="{{ url_for('static', filename='img/logo-icon.png') }}" alt="Logo Segundo Aliento" class="info__logo">
+        <h2 class="info__welcome">Bienvenido(a) a la plataforma de <strong>Segundo Aliento</strong></h2>
+        <p class="info__description">Acompañamos tu recuperación paso a paso con rutinas kinesiológicas adaptadas a tus necesidades.</p>
+        <p class="info__subtext">Ingresá a la plataforma para gestionar o realizar tu rutina de ejercicios.</p>
+      </div>
+
+      <div class="card__form">
+        <form class="form" method="POST" action="/login" novalidate> {#Con novalidate, el atributo required sigue estando para lectores de pantalla (accesibilidad), pero el navegador le cede el 100% del control visual a tu script login.js.#}
+          <h1 class="form__title">INGRESÁ A TU CUENTA</h1>
+          <div id="js-error" class="login-error" role="alert" aria-live="assertive" {% if not error %}style="display: none;"{% endif %}> {{ error }} </div> {#el error muestra el msj del lado del server cuando paso el JS#}
+                                                                                                                                                            {#para monitores con NVDA para ciegos role="alert" y aria-live="assertive"#}
+          <div class="form__group">
+            <label for="usuario" class="group__label">Usuario</label>
+            <input type="text" id="usuario" name="usuario" class="group__input" placeholder="Tu usuario" required>
+          </div>
+
+          <div class="form__group">
+            <label for="contrasena" class="group__label">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena" class="group__input" placeholder="Tu contraseña" required>
+          </div>
+
+          <button type="submit" class="form__btn">INGRESAR A TU CUENTA</button>
+
+          <div class="form__links">
+            <a href="#" class="links__forgot">¿Olvidaste tu contraseña?</a>
+            <p class="links__help"> Si necesitás ayuda, <a href="https://chat.whatsapp.com/KUClJBFlI6bDwbfqSBYQXZ" target="_blank" class="links__contact links__contact--whatsapp">contactanos por WhatsApp</a>.</p>
+          </div>
+        </form> <!-- cierre login-form -->
+      </div>    <!-- cierre login-card__form -->
+    </div>      <!-- cierre login-card -->
+  </main>       <!-- cierre main -->
+
+
+  <!-- FOOTER INFERIOR DEL LOGIN -->
+  <footer class="login-footer">
+    <div class="login-footer__content">
+      <span>© 2026 - Segundo Aliento — Aplicación web accesible de rehabilitación kinesiológica post-UTI</span>
+      <div class="content__links">
+        <a href="#" class="links__privacy">Aviso de Privacidad</a> | 
+        <a href="https://chat.whatsapp.com/KUClJBFlI6bDwbfqSBYQXZ" target="_blank" class="links__support">Soporte Técnico</a>
+      </div>
+    </div>
+  </footer>
+
+
+ <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* A. DESIGN TOKENS -constantes de colores y tamaño de fuente - WCAG->  Web Content Accessibility Guidelines
+A=basico - AA=intermedio estandar para la tesis- AAA=experto para casos especificos
+La Regla 4.5:1: El texto debe ser al menos 4.5 veces más brillante/oscuro que su fondo.
+https://webaim.org/resources/contrastchecker/
+*/
+:root {
+  /* Colores Principales (Cumplen contraste 4.5:1 WCAG AA) */
+  --color-primary: #0056b3;/*esto si fuera celeste claro como #66b2ff con letras blancas #ffffff; daria contraste 2.1:1*/
+  --color-primary-hover: #003d80;
+  --color-accent: #007bff; /*para llamar atencion*/
+  --color-bg-body: #f4f7f9;/*background de toda pantalla => esto sumado a --color-text-main): #1a202c Resultado del contraste: 15.8 a 1 */
+  --color-bg-surface: #ffffff;/*background de superficie/tarjeta*/
+  
+  /* Estado y Texto */
+  --color-text-main: #1a202c;
+  --color-text-muted: #4a5568;
+  --color-text-on-primary: #ffffff;
+  --color-danger: #c53030;
+  --color-danger-hover: #9b2c2c;
+  --color-success: #276749;
+  
+  /* Tipografía Escalable (Accesibilidad) */
+  --font-family-base: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-size-base: 1rem; /* 16px por defecto */
+  
+  /* Estructura y Sombras */
+  --header-height: 70px;
+  --max-width-container: 1200px;/*width: 100% y max-width: 1200px es Responsive by Default" o "Fluid Layout"*/
+  --border-radius: 8px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);/*sombra samll*/
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.1);/*sombra medium 0 horizontal, 4 corrimienro vertical, 6 Blur, 0.1 opacidad*/
+  --transition-speed: 0.2s;
+}
+
+/*  B. MODERN CSS RESET (Accesible) */
+*, *::before, *::after {/** selector universal, *::before y *::after son Pseudo-elementos*/
+  box-sizing: border-box;/*si meto padding este ira hacia dentro. Por defecto seria content-box agrandando para fuera la caja*/
+  margin: 0;
+  padding: 0;
+}
+
+/* C. HTML & BODY (Flexbox Global & Accesibilidad) */
+html {
+  font-size: 100%;/*respeta el tamamaño de letra por defecto del navegador del usuario (16 px generalmente)*/
+  scroll-behavior: smooth;/*desplazamieno suave*/
+}
+
+body {/*esto es para que toda la caja organice header, main, footer en una sola columna*/
+  min-height: 100vh;/*alto navegador-> como min mide el alto real fisico*/
+  display: flex;/*si quito esto queda 70 header + lo del main y abajo apareceria el footer*/
+  flex-direction: column;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-text-main);
+  background-color: var(--color-bg-body);
+}
+
+/* Foco visible claro para navegación por teclado (Requisito WCAG) */
+:focus-visible {/* discapacidad motriz y visión reducida */
+  outline: 3px solid #ffbf47; /*al apretar tab veo anillo amarillo en los inputs*/
+  outline-offset: 2px; /*separo el anillo 2 pixeles del elemento*/
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block; /*<img> son display: inline como una letra => aparece espacio de 3-4px debajo de toda imagen porque se reserva para las letras con cola (g, j, p).  con display: block ese espacio desaparece.*/
+}
+

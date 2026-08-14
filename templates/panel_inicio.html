@@ -1,0 +1,72 @@
+{% extends "master.html" %}
+{% block title %}Panel de Inicio - Segundo Aliento{% endblock %}
+{% block content %}
+
+<div class="dashboard-container">
+   
+  <section class="welcome">
+    <h1 class="welcome__title">  ¡Hola, {% if rol in ['admin', 'kinesiologo'] %}Lic. {% endif %}{{ nombre }}! </h1>
+    <p class="welcome__subtitle">
+      {% if rol == 'admin' %}         🛡️ Panel de Administración General e Infraestructura
+      {% elif rol == 'kinesiologo' %} 🩺 Panel de Gestión Kinesiológica y Seguimiento Clínico
+      {% elif rol == 'paciente' %}    🏋️ Plataforma de Rehabilitación y Rutina Diaria
+      {% endif %}
+    </p>
+  </section>
+
+  <!-- TARJETAS CON BOXICONS Y GLOW EFFECT -->
+  <div class="grid-main">
+    {% if rol == 'admin' %}
+      <article class="card">
+        <i class='bx bxs-group card__icon'></i>
+        <h2 class="card__title">Gestión de Pacientes</h2>
+        <p class="card__desc">Padrón general de pacientes registrados para rehabilitación kinesiológica.</p>
+        <a href="/pacientes" class="btn btn--secondary">Ver Pacientes</a>
+      </article>
+      <article class="card">
+        <i class='bx bxs-heart card__icon'></i>
+        <h2 class="card__title">Biblioteca de Ejercicios</h2>
+        <p class="card__desc">Catálogo global de ejercicios físicos y respiratorios post-UTI.</p>
+        <a href="/ejercicios" class="btn btn--secondary">Ver Ejercicios</a>
+      </article>
+      <article class="card">{#bx==Boxicon - bxs-es relleno soldo - user-badge es el nombre del icono exacto#}
+        <i class='bx bxs-user-badge card__icon'></i>
+        <h2 class="card__title">Gestión de Profesionales</h2>
+        <p class="card__desc">Alta, baja y administración de matrículas de kinesiólogos en el sistema.</p>
+        <a href="/profesionales" class="btn btn--secondary">Ver Profesionales</a>
+      </article>
+
+    {% elif rol == 'kinesiologo' %}
+      <article class="card card--primary">
+        <i class='bx bxs-folder-open card__icon'></i>
+        <h2 class="card__title">Padrón de Pacientes</h2>
+        <p class="card__desc">Prescribí rutinas a nuevos pacientes y supervisá el avance de los que tenés en tratamiento.</p>
+        <a href="/pacientes" class="btn btn--primary">Ver Pacientes</a>
+      </article>
+      <article class="card">
+        <i class='bx bxs-heart card__icon'></i>
+        <h2 class="card__title">Biblioteca de Ejercicios</h2>
+        <p class="card__desc">Creá nuevos ejercicios personalizados o modificá los existentes.</p>
+        <a href="/ejercicios" class="btn btn--secondary">Gestionar Ejercicios</a>
+      </article>
+
+
+
+    {% elif rol == 'paciente' %}
+      <article class="card card--primary">
+        <i class='bx bxs-volume-full card__icon card__icon--pulse'></i>
+        <h2 class="card__title">Mi Rutina de Hoy</h2>
+        <p class="card__desc">Ejecutá tus ejercicios del día con asistencia por voz sintética y texto accesible.</p>
+        <a href="/asignaciones" class="btn btn--primary">Comenzar Rutina 🔊</a>
+      </article>
+      <article class="card">
+        <i class='bx bxs-bar-chart-alt-2 card__icon'></i>
+        <h2 class="card__title">Mis Registros</h2>
+        <p class="card__desc">Revisá los ejercicios que fuiste completando en tus sesiones anteriores.</p>
+        <a href="/registros" class="btn btn--secondary">Ver Registros</a>
+      </article>
+
+    {% endif %}
+    </div> <!-- Cierre grid-main -->
+</div> <!-- Cierre dashboard-container -->
+{% endblock %}

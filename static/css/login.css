@@ -1,0 +1,326 @@
+/* PANTALLA DE LOGIN (Split-Card Layout & Glassmorphism) */
+.login {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* header (auto) | main (1fr expande) | footer (auto) */
+  min-height: 100vh;
+  background: linear-gradient(rgba(10, 15, 25, 0.1), rgba(10, 15, 25, 0.2)),
+              url('../img/login-bg.png') no-repeat center center / cover;
+}
+
+/* Header del Login */
+.login-header {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 1.5rem; 
+  background: rgba(10, 15, 25, 0.50);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  & .login-header__brand {
+    display: flex; /* icono y texto en mismo renglon */
+    align-items: center; /* ← Centra verticalmente el icono con el texto */
+    gap: 1.25rem; /* separacion icono y texto */
+
+    & .brand__img {
+      height: 90px; /* ← Agrandamos el isotipo a 80px */
+      width: 90px;
+      border-radius: 50%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    & .brand__texts {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      & .texts__title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 2.4rem;
+        line-height: 1.1;/*por defecto es 1.5 y al usar font grande da mucho  espacio entre lineas => lo hago mas*/
+        margin: 0;
+        gap: 0.4rem;
+
+        & .texts__title--first {
+          color: #ffffff;
+          letter-spacing: 0.5px;
+        }
+
+        & .texts__title--accent {
+          color: #ff5722;
+          font-family: 'Caveat', cursive, sans-serif;
+          font-size: 3.1rem;
+          font-weight: 700;
+          /* EFECTO NEÓN ROJO/CORAL FLOTANTE */
+          text-shadow: 0 0 8px rgba(24, 12, 9, 0.9),
+                       0 0 20px rgba(255, 87, 34, 0.6),
+                       0 0 35px rgba(255, 87, 34, 0.4);
+        }
+      } /* fin title */
+
+      & .texts__subtitle {
+        font-family: 'Outfit', sans-serif;
+        font-size: 0.88rem;
+        color: #cbd5e0;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 600;
+        margin-top: 2px;
+      }
+    } /* fin  .login-header__brand-text */
+  } /* fin .login-header__brand*/
+} /* fin login-header */
+
+
+
+
+
+/* Contenido Principal & Tarjeta Flotante */
+.login-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+.login-main__card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 900px;
+  background: rgba(20, 30, 45, 0.75); /* Estilo oscuro / semi-transparente elegante */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  color: #ffffff;
+}
+/* Columna Izquierda: Información */
+.card__info {
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: rgba(0, 86, 179, 0.25);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  & .info__logo {
+    width: 90px;
+    height: auto;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  & .info__welcome {
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+  & .info__description {
+    font-size: 0.95rem;
+    color: #cbd5e0;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  & .info__subtext {
+    font-size: 0.85rem;
+    color: #a0aec0;
+  }
+}
+
+/* Columna Derecha: Formulario */
+.card__form {
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.form {
+  & .form__title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+  }
+
+  & .form__group {
+    margin-bottom: 1.25rem;
+
+    & .group__label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #e2e8f0;
+    }
+    
+    & .group__input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.4);
+      color: #ffffff;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease;
+      &:focus {
+        border-color: var(--color-accent);
+        outline: none;
+      }
+    }
+  } /* fin form__group */
+
+  & .form__btn {
+    width: 100%;
+    padding: 0.85rem;
+    margin-top: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background-color: #d84315;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    cursor: pointer;
+    &:hover {
+      background-color: #e64a19;
+    }
+  }
+
+  & .form__links {                              /* Zona de links al pie del formulario */
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+
+    & .links__forgot {                          /* Link "¿Olvidaste tu contraseña?" */
+      color: #63b3ed;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      &:hover {
+        text-decoration: underline;
+        color: #90cdf4;
+      }
+    }                                           /* fin .links__forgot */
+
+    & .links__help {                            /* Párrafo gris: "Si necesitás ayuda," */
+      margin-top: 0.75rem;
+      color: #a0aec0;
+    }                                           /* fin .links__help */
+
+    & .links__contact {                         /* Link de contacto: base compartida */
+      color: #63b3ed;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      &:hover {
+        text-decoration: underline;
+        color: #90cdf4;
+      }
+    }                                           /* fin .links__contact */
+
+    & .links__contact--whatsapp {               /* Modificador: override verde WhatsApp */
+      color: #48bb78;
+      font-weight: 600;
+    }                                           /* fin .links__contact--whatsapp */
+
+  }                                             /* fin .form__links */
+
+}                                               /* fin .login-form */
+
+/* Footer del Login */
+.login-footer {
+  width: 100%;
+  padding: 1.5rem 2rem;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  color: #a0aec0;
+  font-size: 1.10rem;
+  & .login-footer__content {                  /* Fila principal: texto © | links */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;                          /* cuando no caben bajan */
+    gap: 0.5rem 1rem;                         /* vertical | horizontal */
+    max-width: 1200px;
+    margin: 0 auto;
+  }                                     
+  & .content__links {                         /* Zona de links: Privacidad | Soporte */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }                                     
+  & .links__privacy,
+  & .links__support {                         /* Base compartida: ambos links del footer */
+    color: #cbd5e0;
+    text-decoration: none;
+    transition: color 0.2s ease, text-decoration 0.2s ease;
+    &:hover {
+      color: #ffffff;
+      text-decoration: underline;            /* ← Agregamos subrayado al pasar el mouse */
+    }
+  }                                           /* fin links footer */
+}              
+
+
+
+/* Mensaje de Error en el Login */
+.login-error {
+  background: rgba(197, 48, 48, 0.25);            /* Rojo semitransparente estilo glassmorphism */
+  border: 1px solid rgba(245, 101, 101, 0.5);      /* Borde rojo claro */
+  color: #feb2b2;                                 /* Texto rojo suave de alto contraste WCAG */
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+/* Responsividad para móviles */
+@media (max-width: 768px) {
+  .login {
+    background-attachment: scroll;
+  }
+  .login-header {
+    padding: 0.75rem 1rem;
+    & .login-header__brand {
+      gap: 0.75rem;
+      & .brand__img {
+        height: 54px;
+        width: 54px;
+      }
+      & .brand__texts {
+        & .texts__title {
+          font-size: 1.6rem;
+          & .texts__title--accent {
+            font-size: 2.2rem;
+          }
+        }
+        & .texts__subtitle {
+          font-size: 0.7rem;
+        }
+      }
+    }
+  }
+  .login-main__card {
+    grid-template-columns: 1fr;
+  }
+  .card__info {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2rem 1.5rem;
+  }
+  .card__form {
+    padding: 2rem 1.5rem;
+  }
+  .login-footer__content {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}

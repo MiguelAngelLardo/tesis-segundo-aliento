@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Segundo Aliento{% endblock %}</title> <!--esto es Jinja2, uso Rehab UTI por defecto-->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">  <!--base.css => iseño y accesibilidad -->  
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/master.css') }}">  <!-- main.css =>Header, Nav y Layout --> 
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet"> {#tipografia segundo aliento login#}
+  <link href="https://unpkg.com/boxicons@latest/css/boxicons.min.css" rel="stylesheet"> {#iconos Boxicons para panel_inicio#}
+  {% block extra_css %}{% endblock %} <!--jinja2 para cargar a futuro algun css propio-->
+</head>
+
+<body>
+  <!-- HEADER (Triplete Flex: Logo | Nav | User Info) -->
+  <header class="header">
+    <div class="header__brand">
+      <a href="/panel_inicio" class="brand__link">
+        <img src="{{ url_for('static', filename='img/logo-icon.png') }}" alt="Logo de Segundo Aliento" class="link__img">
+        <span class="brand__title">
+          <span class="brand__title-first">Segundo</span>
+          <span class="brand__title--accent">Aliento</span>
+        </span>
+      </a>
+    </div>{#cierre header__brand#}
+
+    {% if session.get('usuario_id') %}     <!-- si tiene id/dni muestra la barra -->
+    <nav class="header__nav" aria-label="Navegación principal">
+      <ul class="nav__list">
+        <li><a href="/panel_inicio" class="list__link {% if request.endpoint == 'panel_inicio' %}list__link--active{% endif %}">Inicio</a></li>
+        {% if session.get('rol') == 'admin' %}
+          <li><a href="/pacientes" class="list__link {% if request.endpoint == 'pacientes' %}list__link--active{% endif %}">Pacientes</a></li>
+          <li><a href="/ejercicios" class="list__link {% if request.endpoint == 'ejercicios' %}list__link--active{% endif %}">Ejercicios</a></li>
+          <li><a href="/profesionales" class="list__link {% if request.endpoint == 'profesionales' %}list__link--active{% endif %}">Profesionales</a></li>
+        {% elif session.get('rol') == 'kinesiologo' %}
+          <li><a href="/pacientes" class="list__link {% if request.endpoint == 'pacientes' %}list__link--active{% endif %}">Pacientes</a></li>
+          <li><a href="/ejercicios" class="list__link {% if request.endpoint == 'ejercicios' %}list__link--active{% endif %}">Ejercicios</a></li>
+        {% elif session.get('rol') == 'paciente' %}
+         <li><a href="/asignaciones" class="list__link {% if request.endpoint == 'asignaciones' %}list__link--active{% endif %}">Mi Rutina 🔊</a></li>
+         <li><a href="/registros" class="list__link {% if request.endpoint == 'registros' %}list__link--active{% endif %}">Mis Registros</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+
+     <div class="header__user">
+      <span class="user__welcome">Hola, <strong>{% if session.get('rol') in ['admin', 'kinesiologo'] %}Lic. {% endif %}{{ session.get('nombre') }} </strong></span> {#kine o kine+admin ve "lic"#}  
+      <span class="user__badge user__badge--{{ session.get('rol') }}">  {{ etiquetas_rol[session.get('rol')] }} </span>  <!--usando diccionario para etiquetas para que diga kine y no kinesioloGO siendo mujer-->    
+      <a href="/logout" class="btn btn--outline-light">Cerrar Sesión</a>
+    </div>
+    {% endif %}
+  </header> 
+
+
+  <!-- MAIN CONTENT (Equivalente al ContentPlaceHolder1 de C#) -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2026 - Rehab UTI - Universidad Tecnologica Nacional</p>
+  </footer>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

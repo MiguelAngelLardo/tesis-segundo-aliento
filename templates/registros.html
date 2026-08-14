@@ -1,0 +1,34 @@
+{% extends "master.html" %}
+{% block title %}Historial de Cumplimiento - Segundo Aliento{% endblock %}
+{% block content %}
+<div class="dashboard-container">
+  
+  <section class="welcome">
+    <h1 class="welcome__title">Historial de Cumplimiento</h1>
+    {% if paciente %}
+      <p class="welcome__subtitle">
+        👤 Paciente: <strong>{{ paciente.persona.nombre }}</strong> (DNI: {{ paciente.dni }})
+      </p>
+    {% endif %}
+  </section>
+  <div style="max-width: 800px; margin: 0 auto;">
+    {% for reg in registros %}
+      <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.5rem; margin-bottom: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+        <p><strong>📅 Fecha:</strong> {{ reg.fecha_realizacion }}</p>
+        <p><strong>🏋️ Ejercicio:</strong> {{ reg.ejercicio.nombre }}</p>
+        <p><strong>🔢 Repeticiones Realizadas:</strong> {{ reg.repeticiones_hechas }}</p>
+        <p><strong>📝 Observación:</strong> {{ reg.observacion or 'Sin observaciones' }}</p>
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 2rem; background: white; border-radius: 8px; border: 1px dashed #cbd5e0;">
+        <p style="color: var(--color-text-muted);">No hay registros de ejercicios completados para este paciente.</p>
+      </div>
+    {% endfor %}
+    {% if rol in ['admin', 'kinesiologo'] %}
+      <div style="margin-top: 1.5rem; text-align: center;">
+        <a href="/pacientes" class="btn btn--secondary">⬅ Volver a Mis Pacientes</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

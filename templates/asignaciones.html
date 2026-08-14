@@ -1,0 +1,18 @@
+{% extends "master.html" %}
+{% block title %}Mi Rutina - Segundo Aliento{% endblock %}
+{% block content %}
+  <h1>Mi Rutina de Rehabilitación</h1>
+  <p>Solo pacientes llegan acá.</p>
+  {% for asig in asignaciones %}
+    <p>
+      {{ asig.ejercicio.nombre }} - 
+      {{ asig.ejercicio.descripcion }} - 
+      Reps: {{ asig.ejercicio.repeticiones }} - 
+      Días: {{ asig.dias_semana }}
+      Fecha inicio :{{ asig.fecha_inicio }} - Fecha fin:{{ asig.fecha_fin }}
+      Estado :{{ asig.estado }}
+    </p>
+  {% else %}
+    <p>No tenés ejercicios asignados.</p>
+  {% endfor %}
+{% endblock %}

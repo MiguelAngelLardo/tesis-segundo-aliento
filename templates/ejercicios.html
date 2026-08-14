@@ -1,0 +1,65 @@
+{% extends "master.html" %}
+
+{% block title %}Biblioteca de Ejercicios - Segundo Aliento{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  
+   <section class="welcome">
+    <h1 class="welcome__title">
+      {% if rol == 'admin' %}Catálogo Global de Ejercicios{% else %}Mis Ejercicios{% endif %}
+    </h1>
+    <p class="welcome__subtitle">
+      {% if rol == 'admin' %}
+        🛡️ Vista y supervisión de todos los ejercicios creados por el cuerpo terapéutico
+      {% else %}
+        🏋️ Banco de ejercicios creados por vos para prescribir a tus pacientes
+      {% endif %}
+    </p>
+  </section>
+
+  <div style="max-width: 900px; margin: 0 auto;">
+    
+    <!-- Botón de Alta (visible para ambos) -->
+    <div style="margin-bottom: 1.5rem; text-align: right;">
+      <a href="#" class="btn btn--primary">+ Crear Nuevo Ejercicio</a>
+    </div>
+
+    {% for ej in ejercicios %}
+      <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        
+        <!-- DATOS DEL EJERCICIO -->
+        <div style="max-width: 600px;">
+          <h2 style="font-size: 1.15rem; color: var(--color-primary); margin-bottom: 0.35rem;">
+            {{ ej.nombre }}
+          </h2>
+          <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 0.35rem; line-height: 1.4;">
+            {{ ej.descripcion }}
+          </p>
+          <p style="font-size: 0.85rem; color: #718096; margin: 0;">
+            🔢 <strong>Reps sugeridas:</strong> {{ ej.repeticiones }} | 
+            🩺 <strong>Profesional a cargo:</strong> Lic. {{ ej.creador.persona.nombre if ej.creador else 'Clínica' }}
+          </p>
+        </div>
+
+        <!-- ACCIONES (Editar / Baja) -->
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <a href="#" class="btn btn--secondary">✏️ Editar</a>
+          {% if ej.estado %}
+            <a href="#" class="btn btn--secondary" style="color: red; border-color: red;">❌ Baja</a>
+          {% else %}
+            <a href="#" class="btn btn--secondary" style="color: green; border-color: green;">✅ Reactivar</a>
+          {% endif %}
+        </div>
+
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 3rem; background: white; border-radius: 8px; border: 1px dashed #cbd5e0;">
+        <p style="color: var(--color-text-muted);">No hay ejercicios cargados en la biblioteca.</p>
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+{% endblock %}

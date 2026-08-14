@@ -1,16 +1,6 @@
-🎯 Conclusión: ¿Está bien así para tu Tesis?
-Sí, está 100% perfecto y es el estándar de Flask.
-
-Para un proyecto de 6 tablas y 10 rutas, tener:
-
 models.py (Base de Datos / ORM)
 app.py (Controladores y Lógica)
 templates/ (Vistas)
-es la estructura más clara, limpia y fácil de defender ante una mesa de examen de UTN.
-
-(En proyectos gigantescos de miles de líneas se divide app.py en carpetas llamadas services/ y blueprints/, pero en Flask básico/intermedio como tu proyecto, tener models.py + app.py es la forma idiomática y estándar).
-
-11:01 PM
 
 # Rehab UTI — Aplicación web accesible de rehabilitación post-UTI
  
